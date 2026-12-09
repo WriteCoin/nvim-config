@@ -21,6 +21,8 @@ return {
 				"racket_langserver",
 				"rust_analyzer",
 				-- "markdown_oxide",
+				"html-lsp",
+				"cssls",
 			}
 
 			require("mason").setup()
@@ -79,6 +81,16 @@ return {
 				cmd = { vim.fn.expand("~/.local/share/mise/shims/rust-analyzer") },
 			})
 			vim.lsp.enable("rust_analyzer")
+
+			vim.lsp.config("html", {
+				init_options = {
+					embeddedLanguages = {
+						css = true,
+						javascript = true,
+					},
+				},
+			})
+			-- vim.lsp.enable("html")
 		end,
 	},
 	-- {

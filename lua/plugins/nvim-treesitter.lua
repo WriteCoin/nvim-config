@@ -11,6 +11,7 @@ return {
 			"c",
 			"diff",
 			"html",
+			"css",
 			"lua",
 			"luadoc",
 			"vim",

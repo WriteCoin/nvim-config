@@ -12,6 +12,7 @@ return {
 				version = "2.*",
 				build = "make install_jsregexp",
 			},
+			"rafamadriz/friendly-snippets",
 			"folke/lazydev.nvim",
 		},
 		opts = {
@@ -52,7 +53,7 @@ return {
 
 			sources = {
 				-- default = { "lsp", "path", "snippets", "mkdnflow" },
-				default = { "lsp", "path", "snippets" },
+				default = { "lsp", "path", "snippets", "buffer" },
 				per_filetype = {
 					lua = { inherit_defaults = true, "lazydev" },
 				},

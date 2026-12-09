@@ -69,3 +69,6 @@ vim.keymap.set({ "n", "v" }, "<Space>", "<Nop>", { silent = true })
 
 -- Отключить стандартное действие привязки `gx` для плагина url-open, открытия ссылок под курсором
 vim.g.netrw_nogx = 1
+
+-- Переназначить Ctrl+Z на отмену последнего действия
+vim.keymap.set({ "n", "i", "v" }, "<C-z>", "<Cmd>undo<CR>", { silent = true, desc = "Undo" })

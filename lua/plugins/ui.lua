@@ -189,6 +189,25 @@ return {
 		"mjmjm0101/quickui.nvim",
 		lazy = false,
 		config = function()
+			local m_navigation = {
+				name = "&N Навигация",
+				items = {
+					{ name = "&j Переместить курсор вниз", cmd = "j", key = "<Down>" },
+					{ name = "&k Переместить курсор вверх", cmd = "k", key = "<Up>" },
+					{ name = "&h Переместить курсор влево", cmd = "h", key = "<Left>" },
+					{ name = "&l Переместить курсор вправо", cmd = "l", key = "<Right>" },
+					{ name = "&w Вперёд на слово", cmd = "w", key = "w" },
+					{ name = "&b Назад на слово", cmd = "b", key = "b" },
+					{ name = "&e Вперёд на конец слова", cmd = "e", key = "e" },
+					{ name = "&ge Назад на конец слова", cmd = "ge", key = "ge" },
+					{ name = "Начало строки", cmd = "0", key = "0" },
+					{ name = "Первый непустой символ", cmd = "^", key = "^" },
+					{ name = "Конец строки", cmd = "$", key = "$" },
+					{ name = "Последний непустой символ", cmd = "g_", key = "g_" },
+					{ name = "Предыдущий абзац", cmd = "{", key = "{" },
+					{ name = "Следующий абзац", cmd = "}", key = "}" },
+				},
+			}
 			require("quickui").setup({
 				-- Переключение панели меню
 				keymap = ",",
@@ -212,7 +231,42 @@ return {
 							{ name = "&O Открыть", cmd = ":e ", key = "<C-o>" },
 							{ name = "&S Сохранить", cmd = ":w<CR>", key = "<C-s>" },
 							{ name = "separator" },
-							{ name = "&Q Выйти", cmd = ":qa<CR>", key = "<C-q>", rtxt = "Ctrl-Q" },
+							{ name = "&Q Выйти", cmd = ":qa<CR>", key = "<C-q>", rtxt = "Ctrl-q" },
+							{
+								name = "Выйти без сохранения",
+								cmd = ":qa!<CR>",
+								key = "<C-M-q>",
+								rtxt = "Ctrl-Alt-q",
+							},
+							{ name = "Закрыть вкладку", cmd = ":q<CR>", key = "q", rtxt = "q" },
+							{
+								name = "Закрыть вкладку без сохранения",
+								cmd = ":q!<CR>",
+								key = "Q",
+								rtxt = "Q",
+							},
+							{
+								name = "К предыдущей вкладке",
+								cmd = ":gt<CR>",
+								key = "e",
+							},
+							{
+								name = "К следующей вкладке",
+								cmd = ":gT<CR>",
+								key = "r",
+							},
+							{
+								name = "Дополнительные команды",
+								items = {
+									{
+										name = "Сохранить как",
+										cmd = ":saveas ",
+										key = "<C-Shift-s>",
+										rtxt = "Ctrl-Shift-s",
+									},
+									{ name = "Закрыть буфер", cmd = ":bd<CR>", key = "<C-w>" },
+								},
+							},
 						},
 					},
 					{
@@ -224,6 +278,7 @@ return {
 							{ name = "&P Вставить", cmd = '"+p', key = "<C-v>" },
 						},
 					},
+					m_navigation,
 				},
 			})
 		end,
