@@ -23,6 +23,7 @@ return {
 				-- "markdown_oxide",
 				"html-lsp",
 				"cssls",
+				"clojure-lsp",
 			}
 
 			require("mason").setup()
