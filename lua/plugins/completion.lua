@@ -12,7 +12,7 @@ return {
 				version = "2.*",
 				build = "make install_jsregexp",
 			},
-			"rafamadriz/friendly-snippets",
+			-- "rafamadriz/friendly-snippets",
 			"folke/lazydev.nvim",
 		},
 		opts = {
@@ -23,6 +23,8 @@ return {
 			keymap = {
 				preset = "none",
 				["<CR>"] = { "accept", "fallback" },
+				["<Tab>"] = { "snippet_forward", "accept", "fallback" },
+				["<S-Tab>"] = { "snippet_backward", "fallback" },
 				["<C-space>"] = { "show", "show_documentation", "hide_documentation" },
 				["<C-y>"] = { "accept", "fallback" },
 				["<C-e>"] = { "cancel", "fallback" },
@@ -38,9 +40,9 @@ return {
 				["<Down>"] = { "select_next", "fallback" },
 
 				-- сниппеты
-				["<C-h>"] = { "snippet_backward", "fallback" },
-				["<Tab>"] = { "snippet_forward", "select_next", "fallback" },
-				["<S-Tab>"] = { "snippet_backward", "select_prev", "fallback" },
+				-- ["<C-h>"] = { "snippet_backward", "fallback" },
+				-- ["<Tab>"] = { "snippet_forward", "select_next", "fallback" },
+				-- ["<S-Tab>"] = { "snippet_backward", "select_prev", "fallback" },
 			},
 
 			completion = {
@@ -99,8 +101,9 @@ return {
 				-- end,
 
 				keymap = {
-					["<Tab>"] = { "select_next", "fallback" },
-					["<S-Tab>"] = { "select_prev", "fallback" },
+					-- ["<Tab>"] = { "select_next", "fallback" },
+					-- ["<S-Tab>"] = { "select_prev", "fallback" },
+					["<Tab>"] = { "accept", "fallback" },
 					["<CR>"] = { "accept", "fallback" },
 					["<Up>"] = { "select_prev", "fallback" },
 					["<Down>"] = { "select_next", "fallback" },
