@@ -189,6 +189,408 @@ return {
 		"mjmjm0101/quickui.nvim",
 		lazy = false,
 		config = function()
+			local condition_normal = function(opt)
+				return vim.fn.mode() == "n"
+			end
+			local condition_visual = function(opt)
+				return vim.fn.mode() == "v"
+			end
+			local m_menu = {
+				name = "&F Файл",
+				items = {
+					{
+						name = "&N Новый файл",
+						cmd = ":enew<CR>",
+						key = ":enew" --[[ "<C-n>"  ]],
+						conditions = condition_normal,
+					},
+					{
+						name = "&O Открыть",
+						cmd = ":e ",
+						key = ":e", --[[ "<C-o>"  ]]
+						conditions = condition_normal,
+					},
+					{ name = "&S Сохранить", cmd = ":w<CR>", key = ":w" },
+					{ name = "separator" },
+					{
+						name = "&Q Выйти",
+						cmd = ":qa<CR>",
+						key = ":qa" --[[ key = "<C-q>", rtxt = "Ctrl-q" ]],
+					},
+					{
+						name = "&X Сохранить и выйти",
+						cmd = ":x<CR>",
+						key = ":x",
+						-- key = "<C-x>",
+						-- rtxt = "Ctrl-x",
+					},
+					{
+						name = "Выйти без сохранения",
+						cmd = ":qa!<CR>",
+						key = ":qa",
+						-- key = "<C-M-q>",
+						-- rtxt = "Ctrl-Alt-q",
+					},
+					{
+						name = "Сохранить как",
+						cmd = ":saveas ",
+						key = ":saveas",
+						-- key = "<C-Shift-s>",
+						-- rtxt = "Ctrl-Shift-s",
+					},
+					{
+						name = "Сохранить все буферы",
+						cmd = ":wa",
+						key = ":wa",
+					},
+					{
+						name = "Сохранить все буферы и выйти",
+						cmd = ":wqa",
+						key = ":wqa",
+					},
+					{
+						name = "Сохранить файлы в текущих окнах",
+						cmd = ":windo w",
+						key = ":windo w",
+					},
+					{ name = "separator" },
+					{
+						name = "Закрыть вкладку",
+						cmd = ":q<CR>",
+						key = ":q" --[[ key = "q", rtxt = "q" ]],
+					},
+					{
+						name = "Закрыть вкладку без сохранения",
+						cmd = ":q!<CR>",
+						key = ":q!",
+						-- key = "Q",
+						-- rtxt = "Q",
+					},
+					{
+						name = "К предыдущей вкладке",
+						cmd = ":gt<CR>",
+						key = ":gt",
+						-- key = "e",
+					},
+					{
+						name = "К следующей вкладке",
+						cmd = ":gT<CR>",
+						key = ":gT",
+						-- key = "r",
+					},
+					{
+						name = "Закрыть буфер",
+						cmd = ":bd<CR>",
+						key = ":bd" --[[ key = "<C-w>" ]],
+					},
+					{
+						name = "Дополнительные команды",
+						items = {},
+					},
+				},
+			}
+			local m_edit = {
+				name = "&E Правка",
+				items = {
+					{
+						name = "&U Отмена",
+						cmd = "u",
+						key = "u" --[[ key = "<C-z>" ]],
+						conditions = condition_normal,
+					},
+					{ name = "&R Повтор", cmd = "<C-r>", key = "<C-r>", rtxt = "Ctrl-R" },
+					{ name = "Повтор изменения", cmd = ".", key = "." },
+					{ name = "separator" },
+					{
+						name = "Режим вставки перед курсором",
+						cmd = "i",
+						key = "i",
+						conditions = condition_normal,
+					},
+					{
+						name = "Режим вставки после курсора",
+						cmd = "a",
+						key = "a",
+						conditions = condition_normal,
+					},
+					{
+						name = "Режим вставки в начало строки",
+						cmd = "I",
+						key = "I",
+						conditions = condition_normal,
+					},
+					{
+						name = "Режим вставки в конец строки",
+						cmd = "A",
+						key = "A",
+						conditions = condition_normal,
+					},
+					{
+						name = "Режим вставки после курсора",
+						cmd = "a",
+						key = "a",
+						conditions = condition_normal,
+					},
+					{
+						name = "Режим замены символов",
+						cmd = "R",
+						key = "R",
+						conditions = condition_normal,
+					},
+					{ name = "separator" },
+					{
+						name = "Вырезать символ",
+						cmd = "x",
+						key = "x",
+						conditions = condition_normal,
+					},
+					{
+						name = "Скопировать символ",
+						cmd = "vy",
+						key = "vy",
+						conditions = condition_normal,
+					},
+					{
+						name = "Заменить символ(-ы)",
+						cmd = "r",
+						key = "r",
+					},
+					{
+						name = "Удалить символ и войти в режим вставки",
+						cmd = "s",
+						key = "s",
+					},
+					{
+						name = "Удалить строку и войти в режим вставки",
+						cmd = "S",
+						key = "S",
+					},
+					{
+						name = "Удалить до конца строки и войти в режим вставки",
+						cmd = "C",
+						key = "C",
+					},
+					{
+						name = "Удалить до конца строки",
+						cmd = "D",
+						key = "D",
+					},
+					{ name = "separator" },
+					{
+						name = "&T Вырезать",
+						cmd = "d",
+						key = "d",
+						conditions = condition_visual,
+					},
+					{
+						name = "Изменить",
+						cmd = "c",
+						key = "c",
+						conditions = condition_visual,
+					},
+					{
+						name = "Выделить",
+						cmd = "v",
+						key = "v",
+						conditions = condition_normal,
+					},
+					{
+						name = "Выделить построчно",
+						cmd = "V",
+						key = "V",
+						conditions = condition_normal,
+					},
+					{
+						name = "Выделить блочно",
+						cmd = "<C-v>",
+						key = "<C-v>",
+						conditions = condition_normal,
+					},
+					{
+						name = "Выделить предыдущий выделенный блок",
+						cmd = "gv",
+						key = "gv",
+						conditions = condition_normal,
+					},
+					{
+						name = "Выделить все",
+						cmd = "ggVG",
+						key = "ggVG",
+						conditions = condition_normal,
+					},
+					{
+						name = "Вырезать все",
+						cmd = "ggVGd",
+						key = "ggVGd",
+						conditions = condition_normal,
+					},
+					{
+						name = "Копировать буфер",
+						cmd = 'ggVG"+y',
+						key = "ggVGy",
+						conditions = condition_normal,
+					},
+					{
+						name = "&C Копировать",
+						cmd = '"+y',
+						key = "y" --[[ key = "<C-c>" ]],
+						conditions = condition_visual,
+					},
+					{
+						name = "&U Вставить перед курсором",
+						cmd = '"+p',
+						key = "p" --[[ key = "<C-v>" ]],
+					},
+					{
+						name = "&P Вставить после курсора",
+						cmd = '"+P',
+						key = "P",
+					},
+					{
+						name = "Текстовые объекты",
+						items = {
+							{
+								name = "Изменить слово",
+								cmd = "ciw",
+								key = "ciw",
+								conditions = condition_normal,
+							},
+							{
+								name = "Изменить слово",
+								cmd = "iwc",
+								key = "iwc",
+								conditions = condition_visual,
+							},
+							{
+								name = "Изменить слово с пустым символом",
+								cmd = "caw",
+								key = "caw",
+								conditions = condition_normal,
+							},
+							{
+								name = "Изменить слово с пустым символом",
+								cmd = "awc",
+								key = "awc",
+								conditions = condition_visual,
+							},
+							{
+								name = "Удалить предложение",
+								cmd = "dis",
+								key = "dis",
+								conditions = condition_normal,
+							},
+							{
+								name = "Удалить предложение",
+								cmd = "isd",
+								key = "isd",
+								conditions = condition_visual,
+							},
+							{
+								name = "Удалить предложение с пустым символом",
+								cmd = "das",
+								key = "das",
+								conditions = condition_normal,
+							},
+							{
+								name = "Удалить предложение с пустым символом",
+								cmd = "asd",
+								key = "asd",
+								conditions = condition_visual,
+							},
+							{
+								name = "Справка по текстовым объектам",
+								cmd = ":h text-objects",
+								key = "<C-h>",
+								conditions = condition_normal,
+							},
+						},
+					},
+					{
+						name = "Написать символы n раз",
+						cmd = "i",
+						key = "i",
+						conditions = condition_visual,
+					},
+					{
+						name = "Обратить в верхний регистр",
+						cmd = "<S-u>",
+						key = "<S-u>",
+						conditions = condition_visual,
+					},
+					{
+						name = "Обратить в нижний регистр",
+						cmd = "u",
+						key = "u",
+						conditions = condition_visual,
+					},
+					{
+						name = "Сдвинуть влево",
+						cmd = "<",
+						key = "<",
+						conditions = condition_visual,
+					},
+					{
+						name = "Сдвинуть вправо",
+						cmd = ">",
+						key = ">",
+						conditions = condition_visual,
+					},
+					{
+						name = "Переместить вверх",
+						cmd = "K",
+						key = "K",
+						conditions = condition_visual,
+					},
+					{
+						name = "Переместить вниз",
+						cmd = "J",
+						key = "J",
+						conditions = condition_visual,
+					},
+					{
+						name = "Увеличить на единицу",
+						cmd = "<C-a>",
+						key = "<C-a>",
+						conditions = condition_visual,
+					},
+					{
+						name = "Увеличить на единицу и выстроить последовательность",
+						cmd = "g<C-a>",
+						key = "g<C-a>",
+						conditions = condition_visual,
+					},
+					{
+						name = "Исправить слово",
+						cmd = "<C-w>",
+						key = "<C-w>",
+						conditions = function(opt)
+							return vim.fn.mode() == "i"
+						end,
+					},
+					{
+						name = "Исправить предложение",
+						cmd = "<C-u>",
+						key = "<C-u>",
+						conditions = function(opt)
+							return vim.fn.mode() == "i"
+						end,
+					},
+					{
+						name = "Выполнить одну команду в Normal-режиме",
+						cmd = "<C-o>",
+						key = "<C-o>",
+						conditions = function(opt)
+							return vim.fn.mode() == "i"
+						end,
+					},
+					{
+						name = "Справка по операторам",
+						cmd = ":h operator",
+						key = "<C-h>",
+						conditions = condition_normal,
+					},
+				},
+			}
 			local m_navigation = {
 				name = "&N Навигация",
 				items = {
@@ -211,155 +613,107 @@ return {
 					{ name = "Конец строки", cmd = "$", key = "$" },
 					{ name = "Последний непустой символ", cmd = "g_", key = "g_" },
 					{ name = "separator" },
+					{ name = "Предыдущее предложение", cmd = "(", key = "(" },
+					{ name = "Следующее предложение", cmd = ")", key = ")" },
 					{ name = "Предыдущий абзац", cmd = "{", key = "{" },
 					{ name = "Следующий абзац", cmd = "}", key = "}" },
-				},
-			}
-			local m_edit = {
-				name = "&E Правка",
-				items = {
-					{
-						name = "&U Отмена",
-						cmd = "u",
-						key = "u" --[[ key = "<C-z>" ]],
-					},
-					{ name = "&R Повтор", cmd = "<C-r>", key = "<C-r>", rtxt = "Ctrl-R" },
 					{ name = "separator" },
 					{
-						name = "Режим вставки перед курсором",
-						cmd = "i",
-						key = "i",
-						conditions = function(opt)
-							return vim.fn.mode() == "n"
-						end,
-					},
-					{
-						name = "Режим вставки после курсора",
-						cmd = "a",
-						key = "a",
-						conditions = function(opt)
-							return vim.fn.mode() == "n"
-						end,
-					},
-					{
-						name = "Режим вставки в начало строки",
-						cmd = "I",
-						key = "I",
-						conditions = function(opt)
-							return vim.fn.mode() == "n"
-						end,
-					},
-					{
-						name = "Режим вставки в конец строки",
-						cmd = "A",
-						key = "A",
-						conditions = function(opt)
-							return vim.fn.mode() == "n"
-						end,
-					},
-					{
-						name = "Режим вставки после курсора",
-						cmd = "a",
-						key = "a",
-						conditions = function(opt)
-							return vim.fn.mode() == "n"
-						end,
-					},
-					{
-						name = "Режим замены символов",
-						cmd = "R",
-						key = "R",
-						conditions = function(opt)
-							return vim.fn.mode() == "n"
-						end,
+						name = "Поиск",
+						items = {
+							{
+								name = "Прыгнуть на символ впереди в строке",
+								cmd = "f",
+								key = "f",
+							},
+							{
+								name = "Прыгнуть на символ сзади в строке",
+								cmd = "F",
+								key = "F",
+							},
+							{
+								name = "Прыгнуть перед символом впереди в строке",
+								cmd = "t",
+								key = "t",
+							},
+							{
+								name = "Прыгнуть перед символом сзади в строке",
+								cmd = "T",
+								key = "T",
+							},
+							{
+								name = "Поиск в прямом направлении",
+								cmd = "/",
+								key = "/",
+							},
+							{
+								name = "Поиск в обратном направлении",
+								cmd = "?",
+								key = "?",
+							},
+							{
+								name = "Поиск слова под курсором в прямом направлении",
+								cmd = "*",
+								key = "*",
+							},
+							{
+								name = "Поиск слова под курсором в обратном направлении",
+								cmd = "#",
+								key = "#",
+							},
+							{
+								name = "Поиск слова под курсором в составе других слов в прямом направлении",
+								cmd = "g*",
+								key = "g*",
+							},
+							{
+								name = "Поиск слова под курсором в составе других слов в обратном направлении",
+								cmd = "g#",
+								key = "g#",
+							},
+							{
+								name = "Справка по поиску слова",
+								cmd = ":h *",
+								key = "<C-h>",
+								conditions = condition_normal,
+							},
+						},
 					},
 					{ name = "separator" },
+					{ name = "Перейти на парную скобке скобку", cmd = "%", key = "%" },
 					{
-						name = "Вырезать символ",
-						cmd = "x",
-						key = "x",
-						conditions = function(opt)
-							return vim.fn.mode() == "n"
-						end,
+						name = "Текстовые объекты",
+						items = {
+							{
+								name = "Слово внутри",
+								cmd = "iw",
+								key = "iw",
+							},
+							{
+								name = "Слово с пробелом",
+								cmd = "aw",
+								key = "aw",
+							},
+							{
+								name = "Предложение",
+								cmd = "as",
+								key = "as",
+							},
+						},
+						conditions = condition_visual,
 					},
 					{
-						name = "Заменить символ(-ы)",
-						cmd = "r",
-						key = "r",
-					},
-					{
-						name = "Удалить символ и войти в режим вставки",
-						cmd = "s",
-						key = "s",
-						conditions = function(opt)
-							return vim.fn.mode() == "n"
-						end,
-					},
-					{
-						name = "Удалить строку и войти в режим вставки",
-						cmd = "S",
-						key = "S",
-						conditions = function(opt)
-							return vim.fn.mode() == "n"
-						end,
-					},
-					{
-						name = "Удалить до конца строки и войти в режим вставки",
-						cmd = "C",
-						key = "C",
-						conditions = function(opt)
-							return vim.fn.mode() == "n"
-						end,
-					},
-					{
-						name = "Удалить до конца строки",
-						cmd = "D",
-						key = "D",
-						conditions = function(opt)
-							return vim.fn.mode() == "n"
-						end,
+						name = "Перевести курсор в начало выделения",
+						cmd = "o",
+						key = "o",
+						conditions = condition_visual,
 					},
 					{ name = "separator" },
 					{
-						name = "&T Вырезать",
-						cmd = "d",
-						key = "d",
-						conditions = function(opt)
-							return vim.fn.mode() == "v"
-						end,
-					},
-					{
-						name = "Выделить все",
-						cmd = "ggVG",
-						key = "ggVG",
-					},
-					{
-						name = "Вырезать все",
-						cmd = "ggVGd",
-						key = "ggVGd",
-					},
-					{
-						name = "Копировать буфер",
-						cmd = 'ggVG"+y',
-						key = "ggVGy",
-					},
-					{
-						name = "&C Копировать",
-						cmd = '"+y',
-						key = "y" --[[ key = "<C-c>" ]],
-						conditions = function(opt)
-							return vim.fn.mode() == "v"
-						end,
-					},
-					{
-						name = "&U Вставить перед курсором",
-						cmd = '"+p',
-						key = "p" --[[ key = "<C-v>" ]],
-					},
-					{
-						name = "&P Вставить после курсора",
-						cmd = '"+P',
-						key = "P",
+						name = "Справка по движениям",
+						cmd = ":h motion",
+						key = "<C-h>",
+						conditions = condition_normal,
 					},
 				},
 			}
@@ -379,98 +733,7 @@ return {
 
 				-- Таблица различных меню
 				menus = {
-					{
-						name = "&F Файл",
-						items = {
-							{
-								name = "&N Новый файл",
-								cmd = ":enew<CR>",
-								key = ":enew" --[[ "<C-n>"  ]],
-							},
-							{
-								name = "&O Открыть",
-								cmd = ":e ",
-								key = ":e", --[[ "<C-o>"  ]]
-							},
-							{ name = "&S Сохранить", cmd = ":w<CR>", key = ":w" },
-							{ name = "separator" },
-							{
-								name = "&Q Выйти",
-								cmd = ":qa<CR>",
-								key = ":qa" --[[ key = "<C-q>", rtxt = "Ctrl-q" ]],
-							},
-							{
-								name = "&X Сохранить и выйти",
-								cmd = ":x<CR>",
-								key = ":x",
-								-- key = "<C-x>",
-								-- rtxt = "Ctrl-x",
-							},
-							{
-								name = "Выйти без сохранения",
-								cmd = ":qa!<CR>",
-								key = ":qa",
-								-- key = "<C-M-q>",
-								-- rtxt = "Ctrl-Alt-q",
-							},
-							{
-								name = "Сохранить как",
-								cmd = ":saveas ",
-								key = ":saveas",
-								-- key = "<C-Shift-s>",
-								-- rtxt = "Ctrl-Shift-s",
-							},
-							{
-								name = "Сохранить все буферы",
-								cmd = ":wa",
-								key = ":wa",
-							},
-							{
-								name = "Сохранить все буферы и выйти",
-								cmd = ":wqa",
-								key = ":wqa",
-							},
-							{
-								name = "Сохранить файлы в текущих окнах",
-								cmd = ":windo w",
-								key = ":windo w",
-							},
-							{ name = "separator" },
-							{
-								name = "Закрыть вкладку",
-								cmd = ":q<CR>",
-								key = ":q" --[[ key = "q", rtxt = "q" ]],
-							},
-							{
-								name = "Закрыть вкладку без сохранения",
-								cmd = ":q!<CR>",
-								key = ":q!",
-								-- key = "Q",
-								-- rtxt = "Q",
-							},
-							{
-								name = "К предыдущей вкладке",
-								cmd = ":gt<CR>",
-								key = ":gt",
-								-- key = "e",
-							},
-							{
-								name = "К следующей вкладке",
-								cmd = ":gT<CR>",
-								key = ":gT",
-								-- key = "r",
-							},
-							{
-								name = "Закрыть буфер",
-								cmd = ":bd<CR>",
-								key = ":bd" --[[ key = "<C-w>" ]],
-							},
-							{
-								name = "Дополнительные команды",
-								items = {},
-							},
-						},
-					},
+					m_menu,
 					m_edit,
 					m_navigation,
 				},
