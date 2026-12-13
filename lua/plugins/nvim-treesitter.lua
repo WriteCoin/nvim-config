@@ -58,7 +58,7 @@ return {
 		-- Инкрементное выделение встроено в Treesitter с версии 0.12
 		vim.keymap.set("n", "<leader>ss", "van", { remap = true, desc = "TS [S]election [s]tart" })
 		vim.keymap.set("x", "<leader>si", "an", { remap = true, desc = "TS selection [i]ncrement" })
-		vim.keymap.set("x", "<leader>sc", "an", { remap = true, desc = "TS selection s[c]ope (approx)" })
+		-- vim.keymap.set("x", "<leader>sc", "an", { remap = true, desc = "TS selection s[c]ope (approx)" })
 		vim.keymap.set("x", "<leader>sd", "in", { remap = true, desc = "TS selection [d]ecrement" })
 	end,
 	-- highlight = {
@@ -76,10 +76,35 @@ return {
 			-- Текстовые объекты af/if/ac/ic (функции/классы)
 			local select = require("nvim-treesitter-textobjects.select")
 			for lhs, query in pairs({
+				-- Блоки
+				ab = "@block.outer",
+				ib = "@block.inner",
+				-- Функции
 				af = "@function.outer",
 				["if"] = "@function.inner",
+				-- Классы
 				ac = "@class.outer",
 				ic = "@class.inner",
+				-- Условные конструкции
+				ai = "@conditional.outer",
+				ii = "@conditional.inner",
+				-- Циклы
+				al = "@loop.outer",
+				il = "@loop.inner",
+				-- Комментарии
+				am = "@comment.outer",
+				-- Вызовы функций
+				aa = "@call.outer",
+				ia = "@call.inner",
+				-- Возвраты значений
+				ar = "@return.outer",
+				ir = "@return.inner",
+				-- Присваивания
+				as = "@assignment.outer",
+				is = "@assignment.inner",
+				-- Параметры
+				ap = "@parameter.outer",
+				ip = "@parameter.inner",
 			}) do
 				vim.keymap.set({ "x", "o" }, lhs, function()
 					select.select_textobject(query, "textobjects")
